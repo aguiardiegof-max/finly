@@ -8,7 +8,9 @@
 <title>Em Dia · Casa e Carro</title>
 <style>
 :root{--bg:#fff;--card:#fff;--tx:#101820;--mut:#56646c;--line:#e3e8eb;--ac:#0369a8;--acs:#eef3f5;--top:#dfe5e8;--bad:#c2362b;--bads:#fdecea;--warn:#a35f00;--warns:#fff3dc;--ok:#1d7a46;--oks:#e5f5eb}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1417;--card:#181f24;--tx:#e9eef1;--mut:#9aa8b0;--line:#2a343b;--ac:#35b6f2;--acs:#202a30;--top:#232c32;--bad:#ff8a7e;--bads:#3b1d1b;--warn:#f0b45a;--warns:#38290f;--ok:#6fd39a;--oks:#143222}}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]){color-scheme:dark;--bg:#0f1417;--card:#181f24;--tx:#e9eef1;--mut:#9aa8b0;--line:#2a343b;--ac:#35b6f2;--acs:#202a30;--top:#232c32;--bad:#ff8a7e;--bads:#3b1d1b;--warn:#f0b45a;--warns:#38290f;--ok:#6fd39a;--oks:#143222}}
+:root[data-tema=escuro]{color-scheme:dark;--bg:#0f1417;--card:#181f24;--tx:#e9eef1;--mut:#9aa8b0;--line:#2a343b;--ac:#35b6f2;--acs:#202a30;--top:#232c32;--bad:#ff8a7e;--bads:#3b1d1b;--warn:#f0b45a;--warns:#38290f;--ok:#6fd39a;--oks:#143222}
+:root[data-tema=claro]{color-scheme:light}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
 .wrap{max-width:560px;margin:auto;padding:0 16px}
@@ -37,6 +39,11 @@ button{cursor:pointer;border:0;background:none}
 .hero .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:8px;padding:28px 12px 10px;background:linear-gradient(transparent,#000b);color:#fff;font-weight:700}
 .hero .cap button{background:#fffe;color:#14201e;border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600;flex:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}.grid small{display:block;font-size:11px;color:var(--mut);text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.grid button{min-width:0}
+.carcard{display:flex;gap:12px;align-items:center;width:100%;text-align:left}.thumb{width:84px;height:60px;border-radius:12px;overflow:hidden;background:var(--top);display:grid;place-items:center;flex:none;font-size:28px}.thumb img,.thumb svg{width:100%;height:100%;object-fit:cover}
+.slider{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px}.slider::-webkit-scrollbar{display:none}
+.equip{flex:0 0 82%;scroll-snap-align:center;padding:0;overflow:hidden;margin:0}.equip .pic{aspect-ratio:4/3;background:var(--top);display:grid;place-items:center;font-size:64px;position:relative}.equip .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.equip .pic .tag{position:absolute;top:10px;left:10px}.equip .body{padding:12px}
+.arrows{display:flex;justify-content:space-between;align-items:center;margin:4px 0 8px}.arrows button{width:44px;height:36px;border-radius:10px;background:var(--acs);color:var(--ac);font-size:20px}
+details summary{cursor:pointer;color:var(--ac);font-weight:600;padding:10px 0}
 .empty{text-align:center;color:var(--mut);padding:24px}
 .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 0 calc(6px + env(safe-area-inset-bottom))}
@@ -58,6 +65,11 @@ svg.i{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .line .c b{position:absolute;top:-3px;right:-3px;width:19px;height:19px;border-radius:50%;font-size:12px;display:grid;place-items:center;color:#fff}
 .b-ok{background:#078a3a}.b-warn{background:#b86e00}.b-bad{background:#c2362b}.b-none{background:#7b878e}
 .line .info{flex:1;min-width:0}.line strong{display:block}.line small{color:var(--mut);font-size:14px}.line>em{font-style:normal;color:var(--ac);font-size:24px}
+.seg.tri{grid-template-columns:1fr 1fr 1fr}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:4px 0 6px}.quick button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--tx)}.quick .c{width:52px;height:52px;border-radius:50%;background:var(--acs);color:#13aeea;display:grid;place-items:center}
+.rows .gh{display:flex;justify-content:space-between;gap:8px;padding:14px 0 2px}.rows .gh+.line{padding-top:12px}
+.line .val{flex:none;font-weight:700;font-size:14px}.line .tag{flex:none}
+.chip svg.i{width:17px;height:17px;vertical-align:-3px;margin-right:5px}
 .sheet{position:fixed;inset:0;background:#0008;display:none;align-items:flex-end;z-index:5}.sheet.open{display:flex}
 .panel{background:var(--bg);width:100%;max-width:560px;margin:auto auto 0;border-radius:22px 22px 0 0;max-height:90vh;overflow:auto;padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
 label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
@@ -106,6 +118,7 @@ function migrate(n){
  if(!Array.isArray(n.cars)||!n.cars.length){const old=n.car||'Carro';n.cars=[{id:'c1',name:old,odo:n.odo??'',photo:''}];n.carId='c1'}
  delete n.car;delete n.odo;
  n.cars.forEach(c=>c.photo=safePhoto(c.photo));
+ n.items.forEach(i=>{if(i.photo)i.photo=safePhoto(i.photo)});
  if(!n.cars.some(c=>c.id===n.carId))n.carId=n.cars[0].id;
  n.items.forEach(i=>{if(i.area==='carro'&&!i.carId)i.carId=n.cars[0].id});
  n.hist.forEach(h=>{if(h.area==='carro'&&!h.carName)h.carName=n.cars[0].name});
@@ -128,6 +141,11 @@ const carOf=i=>S.cars.find(c=>c.id===i.carId)||car();
 const house=()=>S.houses.find(c=>c.id===S.houseId);
 const houseOf=i=>S.houses.find(c=>c.id===i.houseId)||house();
 
+const TKEY='emdia.theme';
+let tema='auto';try{tema=localStorage.getItem(TKEY)||'auto'}catch(e){}
+function applyTema(){const d=tema==='escuro'||(tema==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ document.documentElement.dataset.tema=tema;document.querySelector('meta[name=theme-color]').content=d?'#232c32':'#dfe5e8'}
+applyTema();matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTema);
 let tab='inicio',filt={casa:{cat:'',st:''},carro:{cat:'',st:''}},downloads=null;
 if(window.claude&&claude.use)claude.use('downloads').then(d=>downloads=d);
 const $=id=>document.getElementById(id);
@@ -166,7 +184,7 @@ function status(it){
 const visible=area=>S.items.filter(i=>!i.hidden&&S.areas[i.area]&&!S.offCats.includes(i.area+'|'+i.cat)&&(!area||i.area===area)&&(area!=='carro'||i.carId===S.carId)&&(area!=='casa'||i.houseId===S.houseId));
 const sorted=a=>a.map(i=>[i,status(i)]).sort((x,y)=>x[1].score-y[1].score);
 const card=([i,s],showArea)=>`<button class="card item" data-item="${esc(i.id)}"><span class="ico">${CATS[i.area][i.cat]||'🔧'}</span><span class="info"><strong>${esc(i.name)}</strong><small>${showArea?esc(i.area==='casa'?houseOf(i).name:carOf(i).name)+' · ':''}${esc(s.text)}</small></span><span class="tag ${s.k}">${s.label}</span></button>`;
-const list=(a,area,msg)=>a.length?a.map(x=>card(x,area)).join(''):`<div class="card empty">${msg}</div>`;
+const list=(a,area,msg)=>vrows()?rowsBox(a.length?a.map(([i,s])=>vline(`data-item="${esc(i.id)}"`,CIC[i.cat]||'wrench',s.k,esc(i.name),esc(s.text),`<span class="tag ${s.k}">${s.label}</span>`)).join(''):vline('','check','',msg,'','')):a.length?a.map(x=>card(x,area)).join(''):`<div class="card empty">${msg}</div>`;
 const histRow=h=>`<div class="card"><div class="row"><strong>${esc(h.name)}</strong><span style="flex:none">${h.cost?money(h.cost):''}</span></div><div class="muted">${esc(h.area==='casa'?h.houseName||'Casa':h.carName||'Carro')} · ${fm(h,h.date)}${h.km!==''?' · '+num(h.km)+' km':''}${h.note?' · '+esc(h.note):''}</div></div>`;
 const odoCard=c=>c.pending?arrivalCard(c):`<div class="card"><div class="muted">${esc(c.name)} · quilometragem atual</div><div class="row" style="margin-top:8px"><input id="odo-${esc(c.id)}" type="number" inputmode="numeric" min="0" placeholder="Ex.: 62000" value="${esc(c.odo)}"><button class="btn" data-odo="${esc(c.id)}" style="flex:none">Atualizar</button></div></div>`;
 const arrival=c=>c.pending.slice(5)+'/'+c.pending.slice(0,4);
@@ -175,7 +193,11 @@ const art=c=>c.id==='tera'?ART.replace('#15181a','#7d8a93'):ART;
 const ART=`<svg viewBox="0 14 320 180" role="img" aria-label="Ilustração de um SUV preto"><ellipse cx="160" cy="142" rx="132" ry="8" fill="#0003"/><path d="M34 128V103q2-14 24-19l36-8 30-28q7-6 18-6h76q14 0 22 9l24 29q24 6 26 22v26z" fill="#15181a"/><path d="M107 76l26-24q4-4 11-4h24v30zM176 48h38q9 0 15 7l18 23h-71z" fill="#8fa3ad"/><path d="M40 108h240" stroke="#4a5358" stroke-width="2"/><path d="M270 96l14 8h-18zM36 100l16-4-2 8H36z" fill="#e8eef0"/><g fill="#0b0c0d" stroke="#353b3f" stroke-width="3"><circle cx="86" cy="128" r="22"/><circle cx="238" cy="128" r="22"/></g><g fill="#b9c2c6"><circle cx="86" cy="128" r="10"/><circle cx="238" cy="128" r="10"/></g></svg>`;
 const hero=c=>`<div class="hero">${c.photo?`<img src="${esc(c.photo)}" alt="Foto de ${esc(c.name)}">`:art(c)}<div class="cap"><span>${esc(c.name)}</span><button data-act="photo">📷 ${c.photo?'Trocar foto':'Escolher foto'}</button></div></div>${c.photo&&c.credit?`<p class="muted" style="font-size:11px;margin:-4px 0 10px">Foto: ${esc(c.credit)}</p>`:''}`;
 
-const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',car:'<path d="M4 17v-5l2-5h12l2 5v5H4zM4 12h16M7 17v2M17 17v2M7.5 14.5h.1M16.5 14.5h.1"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.500-8.500M14.500 6.500a4 4 0 0 1 4-3.500l-2.500 3 2 2 3-2.500"/>',list:'<path d="M5 6h14M5 12h14M5 18h14"/>',house:'<path d="M4 11l8-7 8 7v9H4zM9 20v-5h6v5"/>',heart:'<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 6-9 11.500-9 11.500zM6 12h3l1.500-3 3 5 1.500-2h3"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>'};
+const IC={gauge:'<path d="M4 18a8 8 0 1 1 16 0M12 18l4-5M3 18h18"/>',drop:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11zM9 14a3 3 0 0 0 3 3"/>',disc:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 6v.1M18 12h.1M12 18v.1M6 12h.1"/>',tire:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>',filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',bolt:'<path d="M13 3L5 14h6l-1 7 9-12h-6z"/>',snow:'<path d="M12 3v18M4 7.500l16 9M20 7.500l-16 9M9 4.500l3 2 3-2M9 19.500l3-2 3 2"/>',temp:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 17v-7"/>',gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',spring:'<path d="M7 3h10M7 21h10M8 6l8 2-8 3 8 2-8 3 8 2"/>',calendar:'<path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4"/>',money:'<path d="M3 6h18v12H3zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6M6 9v.1M18 15v.1"/>',check:'<path d="M5 12.500l5 5 9-10"/>',plus:'<path d="M12 5v14M5 12h14"/>',edit:'<path d="M4 20l1-5L16 4l4 4L9 19zM14 6l4 4"/>',camera:'<path d="M4 8h4l2-3h4l2 3h4v11H4zM12 10a3.500 3.500 0 1 0 0 7 3.500 3.500 0 1 0 0-7"/>',home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',car:'<path d="M4 17v-5l2-5h12l2 5v5H4zM4 12h16M7 17v2M17 17v2M7.5 14.5h.1M16.5 14.5h.1"/>',wrench:'<path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.500-8.500M14.500 6.500a4 4 0 0 1 4-3.500l-2.500 3 2 2 3-2.500"/>',list:'<path d="M5 6h14M5 12h14M5 18h14"/>',house:'<path d="M4 11l8-7 8 7v9H4zM9 20v-5h6v5"/>',heart:'<path d="M12 20S3 14.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500c0 6-9 11.500-9 11.500zM6 12h3l1.500-3 3 5 1.500-2h3"/>',doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',bell:'<path d="M6 17v-6a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>'};
+const CIC={Motor:'gear',Filtros:'filter',Freios:'disc',Pneus:'tire','Pneus e segurança':'tire',Fluidos:'drop','Elétrica':'bolt',Conforto:'snow','Ar-condicionado':'snow','Suspensão':'spring',Arrefecimento:'temp','Transmissão':'gear',Documentos:'doc'};
+const vrows=()=>tab==='carro';
+const vline=(attr,ic,k,title,text,end='<em>›</em>')=>`<${attr?'button':'div'} class="line" ${attr}><span class="c">${icon(ic)}${k?`<b class="b-${k}">${{ok:'✓',warn:'!',bad:'!',none:'?',plan:'…'}[k]}</b>`:''}</span><span class="info"><strong>${title}</strong><small>${text}</small></span>${end}</${attr?'button':'div'}>`;
+const rowsBox=h=>`<div class="card rows">${h}</div>`;
 const icon=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 const shortName=n=>n.replace(/^(vw|volkswagen|chevrolet|fiat|toyota|honda|hyundai|renault|jeep|ford|nissan)\s+/i,'').split(/\s+(?:19|20)\d\d/)[0]||n;
 const worst=a=>['bad','warn','none','plan','ok'].find(k=>a.some(x=>x[1].k===k))||'none';
@@ -183,8 +205,46 @@ const sumText=a=>{if(!a.length)return'Nenhum item selecionado';const c=k=>a.filt
  const t=[c('bad')&&`${c('bad')} pendente(s)`,c('warn')&&`${c('warn')} a conferir`,c('none')&&`${c('none')} sem registro`,c('plan')&&`${c('plan')} previsto(s)`,(c('none')||c('plan'))&&c('ok')&&`${c('ok')} em dia`].filter(Boolean);return t.join(' · ')||'Tudo em dia'};
 const line=(attr,ic,k,title,text)=>`<button class="line" ${attr}><span class="c">${icon(ic)}<b class="b-${k}">${{ok:'✓',warn:'!',bad:'!',none:'?',plan:'…'}[k]}</b></span><span class="info"><strong>${title}</strong><small>${text}</small></span><em>›</em></button>`;
 const short=d=>pd(d).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit'});
-function homeTop(a){
- const hasCar=S.areas.carro,c=car(),mine=sorted(visible('carro')),alerts=a.filter(x=>x[1].k==='bad'||x[1].k==='warn');
+const rank=([i,s])=>s.k==='bad'?0:s.label==='Verificar'?1:s.k==='warn'?2:s.k==='plan'?3:s.k==='none'?4:5;
+const owner=i=>i.area==='casa'?houseOf(i):carOf(i);
+function homeView(){
+ const B=S.blocks,a=sorted(visible()).sort((x,y)=>rank(x)-rank(y)||x[1].score-y[1].score);
+ const by=n=>a.filter(x=>rank(x)===n),late=by(0),check=by(1),soon=by(2),plan=by(3),none=by(4),alerts=late.length+soon.length;
+ const col=late.length?'#c2362b':check.length||soon.length?'#b86e00':'#078a3a';
+ let h=`<div class="top" style="padding-bottom:18px"><div class="tophead"><span></span><div><div class="mycar">Meu <b>Resumo</b></div><div class="muted"><span class="dot" style="color:${col}"></span>${late.length?'Há serviços pendentes':check.length?'Há itens para verificar':soon.length?'Atenção em breve':'Sem pendências'}</div></div><button class="bell" data-act="alerts" aria-label="Avisos">${icon('bell')}${alerts?`<b>${alerts}</b>`:''}</button></div>`;
+ if(B.resumo!==false)h+=`<div class="stats" style="margin-top:18px">${[[late,'bad','Para agora'],[check,'warn','A verificar'],[soon,'plan','Em breve']].map(([l,k,t])=>`<div class="stat ${k}" style="background:var(--card)"><b>${l.length}</b><span>${t}</span></div>`).join('')}</div>`;
+ h+='</div>';
+ if(B.carro!==false){
+  if(S.areas.carro)h+='<h2>Meus carros</h2>'+S.cars.map(c=>{const m=a.filter(x=>x[0].carId===c.id);
+   return`<button class="card carcard" data-gocar="${esc(c.id)}"><span class="thumb">${c.photo?`<img src="${esc(c.photo)}" alt="">`:art(c)}</span><span class="info" style="flex:1;min-width:0"><strong style="display:block">${esc(c.name)}</strong><small class="muted">${c.pending?'Chega em '+arrival(c):c.odo!==''?num(c.odo)+' km':'Informe o km'}<br>${sumText(m)}</small></span><em class="muted">›</em></button>`}).join('');
+  if(S.areas.casa)h+='<h2>Minhas casas</h2>'+S.houses.map(c=>{const m=a.filter(x=>x[0].houseId===c.id);
+   return`<button class="card carcard" data-gohouse="${esc(c.id)}"><span class="thumb">${c.photo?`<img src="${esc(c.photo)}" alt="">`:'🏠'}</span><span class="info" style="flex:1;min-width:0"><strong style="display:block">${esc(c.name)}</strong><small class="muted">${sumText(m)}</small></span><em class="muted">›</em></button>`}).join('');
+ }
+ const sec=(t,l)=>l.length?`<h2>${t} (${l.length})</h2>${list(l,true,'')}`:'';
+ if(B.atrasados!==false)h+=sec('1 · Para agora',late);
+ if(B.verificar!==false)h+=sec('2 · A verificar',check);
+ if(B.proximos!==false){h+=sec('3 · Em breve',soon);
+  if(plan.length)h+=`<h2>4 · Programados (${plan.length})</h2>${list(plan.slice(0,3),true,'')}${plan.length>3?`<details><summary>Ver mais ${plan.length-3}</summary>${list(plan.slice(3),true,'')}</details>`:''}`}
+ if(B.semreg!==false&&none.length)h+=`<h2>5 · Sem registro (${none.length})</h2><details><summary>Mostrar itens sem data da última vez</summary>${list(none,true,'')}</details>`;
+ if(!late.length&&!check.length&&!soon.length)h+='<div class="card empty">Nada urgente nos itens registrados</div>';
+ const year=String(new Date().getFullYear()),hs=S.hist.filter(x=>S.areas[x.area]);
+ if(B.gastos){const t={casa:0,carro:0};hs.filter(x=>x.date.startsWith(year)).forEach(x=>t[x.area]+=Number(x.cost)||0);const max=Math.max(t.casa,t.carro,1);
+  h+=`<h2>Gastos em ${year}</h2><div class="card">${['casa','carro'].filter(k=>S.areas[k]).map(k=>`<div style="margin-bottom:8px"><div class="row"><span>${k==='casa'?'Casa':'Carro'}</span><b style="text-align:right">${money(t[k])}</b></div><div class="bar"><div style="width:${t[k]/max*100}%"></div></div></div>`).join('')}</div>`}
+ if(B.historico)h+='<h2>Últimos registros</h2>'+(hs.length?hs.slice(0,3).map(histRow).join(''):'<div class="card empty">Nada registrado ainda</div>');
+ return h;
+}
+
+// ---- equipamentos da casa
+const isEquip=i=>i.area==='casa'&&(i.equip??(i.cat==='Equipamentos'||i.cat==='Eletrodomésticos'||/aquecedor/i.test(i.name)));
+function equipView(){
+ const l=sorted(visible('casa').filter(isEquip)).sort((x,y)=>rank(x)-rank(y)||x[1].score-y[1].score);
+ if(!l.length||S.blocks.equip===false)return'';
+ const pend=l.filter(x=>rank(x)<3).length,none=l.filter(x=>rank(x)===4).length;
+ return`<h2>Equipamentos (${l.length})</h2><div class="arrows"><button data-slide="-1" aria-label="Anterior">‹</button><span class="muted">${pend?pend+' com pendência':'Sem pendências'}${none?' · '+none+' sem registro':''}</span><button data-slide="1" aria-label="Próximo">›</button></div><div class="slider" id="slider">${l.map(([i,s],n)=>`<div class="card equip"><div class="pic">${i.photo?`<img src="${esc(i.photo)}" alt="Foto: ${esc(i.name)}">`:CATS.casa[i.cat]||'🔧'}<span class="tag ${s.k}">${s.label}</span></div><div class="body"><strong>${esc(i.name)}</strong><div class="muted">${esc(s.text)}<br>Última vez: ${i.lastDate?fm(i,i.lastDate):'sem registro'} · ${n+1} de ${l.length}</div><div class="row" style="margin-top:10px"><button class="btn sec" data-iphoto="${esc(i.id)}">📷 ${i.photo?'Trocar foto':'Foto'}</button><button class="btn" data-item="${esc(i.id)}">Registrar</button></div></div></div>`).join('')}</div><h2>Todos os itens</h2>`;
+}
+
+function carTop(a){
+ const hasCar=true,c=car(),mine=sorted(visible('carro')),alerts=a.filter(x=>x[1].k==='bad'||x[1].k==='warn');
  const k=worst(hasCar?mine:a),col={ok:'#078a3a',warn:'#b86e00',bad:'#c2362b',none:'#7b878e',plan:'#0369a8'}[k];
  let h=`<div class="top"><div class="tophead"><span></span><div>${hasCar?`<button class="mycar" data-act="switch">Meu <b>${esc(shortName(c.name))}</b><em>›</em></button>`:'<div class="mycar">Minha <b>Casa</b></div>'}<div class="muted"><span class="dot" style="color:${col}"></span>${{ok:'Em dia',warn:'Há itens para verificar',bad:'Há serviços pendentes',none:'Complete os registros',plan:'Sem pendências'}[hasCar&&c.pending?'x':k]||'A caminho'}</div></div><button class="bell" data-act="alerts" aria-label="Avisos">${icon('bell')}${alerts.length?`<b>${alerts.length}</b>`:''}</button></div>`;
  if(hasCar&&S.blocks.carro&&c.pending){h+=`<div class="big">${arrival(c)}</div><div class="gauge"></div><div>Previsão de chegada</div><button class="link" data-received="${esc(c.id)}">Já recebi o carro</button>`}
@@ -205,10 +265,45 @@ function homeTop(a){
    else rows+=line('data-go="carro|"','wrench','none','Próxima manutenção','Registre a última para calcular');
    rows+=line('data-go="carro|Documentos"','doc',worst(docs),'Documentos e seguro',sumText(docs));
   }
-  if(S.areas.casa){const all=sorted(visible().filter(i=>i.area==='casa'));S.houses.forEach(c=>{const hs=all.filter(x=>x[0].houseId===c.id);rows+=line(`data-gohouse="${esc(c.id)}"`,'house',worst(hs),esc(c.name),sumText(hs))})}
   if(rows)h+=`<div class="card rows">${rows}</div>`;
  }
  return h;
+}
+
+const carHist=c=>S.hist.filter(h=>h.area==='carro'&&(h.carId?h.carId===c.id:h.carName===c.name||!S.cars.some(x=>x.name===h.carName)));
+let fcMode='data';
+function forecast(c){
+ const odo=c.odo===''?null:Number(c.odo),rate=Number(c.kmMonth)||0;
+ const rows=sorted(visible('carro')).filter(([i,s])=>i.todo!=='now'&&i.todo!=='delivery'&&(s.dueKm||s.due)).map(([i,s])=>{
+  const left=s.dueKm&&odo!==null?s.dueKm-odo:null;
+  const est=rate&&left!==null?iso(new Date(pd(today()).getTime()+Math.max(0,left)/rate*30.44*864e5)):'';
+  const when=est&&(!s.due||est<s.due)?est:s.due;
+  return{i,km:s.dueKm,due:s.due,left,est,when,byKm:!!est&&when===est&&est!==s.due}});
+ const month=d=>{const t=pd(d).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});return t[0].toUpperCase()+t.slice(1)};
+ const missing=l=>l===null?'':l<=0?`passou ${num(-l)} km`:`faltam ${num(l)} km`;
+ const bydate=fcMode==='data',key=x=>bydate?(x.when?x.when.slice(0,7):'9999-99'):(x.km?String(x.km).padStart(9,'0'):'999999999');
+ rows.sort((x,y)=>key(x).localeCompare(key(y))||(x.when||'9').localeCompare(y.when||'9')||(x.km||1e9)-(y.km||1e9));
+ const groups=[];rows.forEach(x=>{const k=key(x),g=groups[groups.length-1];if(g&&g.k===k)g.l.push(x);else groups.push({k,l:[x]})});
+ const title=g=>{const x=g.l[0];if(bydate){if(g.k==='9999-99')return['Sem data','só por quilometragem'];const n=(Number(g.k.slice(0,4))-Number(today().slice(0,4)))*12+Number(g.k.slice(5))-Number(today().slice(5,7));return[month(g.k+'-15'),n<0?'vencido':n===0?'este mês':n===1?'no mês que vem':`em ${n} meses`]}
+  return g.k==='999999999'?['Só por data','sem limite de km']:[num(x.km)+' km',missing(x.left)]};
+ const sub=x=>[bydate&&x.km?num(x.km)+' km':'',bydate?missing(x.left):'',x.due?'até '+fm(x.i,x.due):'',x.est&&(x.byKm||!bydate)?'estimado '+x.est.slice(5,7)+'/'+x.est.slice(0,4):''].filter(Boolean).join(' · ');
+ const block=g=>{const[t,m]=title(g);return rowsBox(`<div class="gh"><strong>${t}</strong><span class="muted">${m}</span></div>`+g.l.map(x=>vline(`data-item="${esc(x.i.id)}"`,CIC[x.i.cat]||'wrench','',esc(x.i.name),sub(x))).join(''))};
+ let h=`<h2>Previsão</h2><div class="seg"><button data-fc="data" class="${bydate?'on':''}">Por data</button><button data-fc="km" class="${bydate?'':'on'}">Por km</button></div>`;
+ if(!c.pending)h+=`<div class="card"><div class="muted">Quantos km você roda por mês? Com isso o app estima a data de cada revisão por km.</div><div class="row" style="margin-top:8px"><input id="kmm" type="number" inputmode="numeric" min="0" placeholder="Ex.: 1000" value="${esc(c.kmMonth||'')}"><button class="btn" data-act="kmmonth" style="flex:none">Calcular</button></div></div>`;
+ if(!groups.length)return h+rowsBox(vline('','calendar','','Sem previsão ainda','Registre os serviços para calcular',''));
+ h+=groups.slice(0,3).map(block).join('');
+ if(groups.length>3)h+=`<details><summary>Ver previsão completa (mais ${groups.length-3})</summary>${groups.slice(3).map(block).join('')}</details>`;
+ return h;
+}
+function carView2(){
+ const c=car(),a=sorted(visible('carro')),year=String(new Date().getFullYear()),hs=carHist(c);
+ let h=carTop(a)+`<div class="chips">${S.cars.map(x=>`<button class="chip ${x.id===S.carId?'on':''}" data-car="${esc(x.id)}">${esc(x.name)}</button>`).join('')}<button class="chip" data-act="newcar">+ Outro carro</button></div><div class="quick">${[['km','gauge','Atualizar km'],['photo','camera','Foto'],['editcar','edit','Editar carro'],['additem','plus','Novo item']].filter(q=>q[0]!=='km'||!c.pending).map(([k,ic,t])=>`<button data-act="${k}"><span class="c">${icon(ic)}</span>${t}</button>`).join('')}</div>`;
+ h+=forecast(c);
+ h+='<h2>Atrasados</h2>'+list(a.filter(x=>x[1].k==='bad'),false,'Nenhum atraso registrado');
+ h+='<h2>Próximos</h2>'+list(a.filter(x=>x[1].k==='warn'||x[1].k==='ok'||x[1].k==='plan').slice(0,5),false,'Registre suas últimas manutenções para ver os próximos vencimentos');
+ h+=`<h2>Gastos em ${year}</h2>`+rowsBox(vline('','money','',money(hs.filter(x=>x.date.startsWith(year)).reduce((t,x)=>t+(Number(x.cost)||0),0)),esc(c.name),''));
+ h+='<h2>Últimos registros</h2>'+rowsBox(hs.length?hs.slice(0,3).map(x=>vline('','check','',esc(x.name),fm(x,x.date)+(x.km!==''?' · '+num(x.km)+' km':'')+(x.note?' · '+esc(x.note):''),x.cost?`<span class="val">${money(x.cost)}</span>`:'')).join(''):vline('','calendar','','Nada registrado ainda','',''));
+ return h+'<h2 id="itens">Todos os itens</h2>'+seg();
 }
 
 let carView='plano';
@@ -217,12 +312,8 @@ function planView(){
  const a=sorted(visible('carro'));
  const now=a.filter(x=>x[0].todo==='now'||x[1].label==='Atrasado'),check=a.filter(x=>x[0].todo==='check'&&x[1].label==='Verificar'),done=a.filter(x=>x[0].lastDate);
  const sec=(t,l,msg)=>`<h2>${t} (${l.length})</h2>${list(l,false,msg)}`;
- const groups={};
- a.filter(x=>x[0].todo!=='now'&&x[0].todo!=='delivery'&&(x[1].dueKm||x[1].due)).forEach(x=>{const k=x[1].dueKm||1e9;(groups[k]=groups[k]||[]).push(x)});
- const fc=Object.keys(groups).map(Number).sort((x,y)=>x-y).map(k=>{const g=groups[k].sort((x,y)=>(x[1].due||'9').localeCompare(y[1].due||'9'));
-  return`<div class="card"><strong>${k===1e9?'Por data':num(k)+' km'}</strong>${g.map(([i,s])=>`<button class="line" style="padding:10px 0" data-item="${esc(i.id)}"><span class="info">${esc(i.name)}<small style="display:block">${s.due?'até '+fm(i,s.due):'pela quilometragem'}</small></span><em>›</em></button>`).join('')}</div>`}).join('');
  const del=a.filter(x=>x[0].todo==='delivery');
- return (car().pending?sec('Na entrega',del,'Nada na lista'):sec('Fazer agora',now,'Nada pendente')+sec('Verificar',check,'Nada para conferir'))+sec('Feitos',done,'Nada registrado')+'<h2>Previsão</h2>'+(fc||'<div class="card empty">Sem previsão ainda</div>');
+ return (car().pending?sec('Na entrega',del,'Nada na lista'):sec('Fazer agora',now,'Nada pendente')+sec('Verificar',check,'Nada para conferir'))+sec('Feitos',done,'Nada registrado');
 }
 
 // ---- Google Sheets ----
@@ -230,8 +321,34 @@ const SKEY='emdia.sync';
 let G={};try{G=JSON.parse(localStorage.getItem(SKEY))||{}}catch(e){}
 let gMsg='',gBusy=false,gAgain=false,gTimer;
 const gKeep=()=>{try{localStorage.setItem(SKEY,JSON.stringify(G))}catch(e){}};
-// fotos e a seleção de carro/casa ficam só no aparelho
-const payload=()=>JSON.stringify(S,(k,v)=>k==='photo'||k==='credit'?undefined:v);
+// Na planilha, os dados guardam só o código de cada foto; a imagem vai separada.
+const hp=new Map();
+function photoId(d){let id=hp.get(d);if(!id){let h1=2166136261,h2=5381;for(let i=0;i<d.length;i++){const c=d.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2,33)^c}id=d.length+'-'+(h1>>>0).toString(16)+(h2>>>0).toString(16);hp.set(d,id)}return id}
+// '-' = foto removida; sem o campo = este aparelho não tem nada a dizer sobre a foto
+const payload=()=>JSON.stringify(S,function(k,v){
+ if(k==='want'||k==='gone')return undefined;
+ if(k==='photo')return this.want||(v?photoId(v):this.gone?'-':undefined);
+ if(k==='credit')return v||undefined;
+ return v});
+const allPhotos=()=>[...S.cars,...S.houses,...S.items];
+const unphoto=o=>{o.photo='';o.credit='';o.gone=1;delete o.want};
+let gOld=false;
+async function upPhotos(){
+ const l=allPhotos().filter(o=>o.photo&&!o.want);if(!l.length)return;
+ let have;try{have=new Set((await gCall({action:'photos'})).ids)}catch(e){if(e.message!=='acao')throw e;gOld=true;return}
+ const miss=[...new Set(l.map(o=>o.photo))].filter(d=>!have.has(photoId(d)));
+ for(let n=0;n<miss.length;n++){gStatus(`Enviando foto ${n+1} de ${miss.length}…`);await gCall({action:'savePhoto',id:photoId(miss[n]),photo:miss[n]})}
+}
+async function downPhotos(){
+ const l=allPhotos().filter(o=>o.want);let n=0,full=false;
+ for(const o of l){const id=o.want;gStatus(`Baixando foto ${++n} de ${l.length}…`);
+  let j;try{j=await gCall({action:'loadPhoto',id})}catch(e){if(e.message==='acao'){gOld=true;return}if(e.message==='foto')continue;throw e}
+  const d=safePhoto(j.photo);if(!d||o.want!==id)continue;
+  const old=o.photo;o.photo=d;delete o.want;
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){o.photo=old;o.want=id;full=true;break}
+ }
+ if(l.length)render();if(full)toast('Sem espaço para todas as fotos neste aparelho');
+}
 const shared=()=>{const d=JSON.parse(payload());delete d.carId;delete d.houseId;return d};
 const snap=()=>JSON.stringify(shared());
 function later(){if(!G.url)return;clearTimeout(gTimer);gTimer=setTimeout(()=>sync(),2500)}
@@ -242,13 +359,17 @@ async function gCall(body){
 }
 function useRemote(data,rev){
  if(!Array.isArray(data.items)||!Array.isArray(data.hist)||!data.items.every(i=>CATS[i.area]&&typeof i.name==='string'))throw new Error('dados');
- const keep=(list,old)=>(list||[]).map(x=>{const o=old.find(y=>y.id===x.id)||{};return{...x,photo:o.photo||'',credit:o.credit||''}});
- S=migrate({...data,cars:keep(data.cars,S.cars),houses:keep(data.houses,S.houses),carId:S.carId,houseId:S.houseId});
+ const keep=(list,old)=>(list||[]).map(x=>{const o=old.find(y=>y.id===x.id)||{},{photo:ref,...n}=x;
+  n.photo=o.photo||'';n.credit=x.credit??o.credit??'';if(o.gone)n.gone=1;if(o.want)n.want=o.want;
+  if(ref==='-'){n.photo='';n.credit='';n.gone=1;delete n.want}
+  else if(ref){delete n.gone;if(o.photo&&photoId(o.photo)===ref)delete n.want;else n.want=ref}
+  return n});
+ S=migrate({...data,items:keep(data.items,S.items),cars:keep(data.cars,S.cars),houses:keep(data.houses,S.houses),carId:S.carId,houseId:S.houseId});
  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
  G.rev=rev;G.base=snap();gKeep();render();
 }
 async function push(rev){
- const data=shared(),sent=JSON.stringify(data),j=await gCall({action:'save',rev,data});
+ await upPhotos();const data=shared(),sent=JSON.stringify(data),j=await gCall({action:'save',rev,data});
  if(!j.ok)return false;G.rev=j.rev;G.base=sent;gKeep();return true;
 }
 function askConflict(){
@@ -265,41 +386,35 @@ async function sync(){
   else if(!j.rev){if(!await push(0))askConflict()}
   else if(j.rev!==G.rev){if(G.base&&!changed)useRemote(j.data,j.rev);else if(JSON.stringify(j.data)===local){G.rev=j.rev;G.base=local;gKeep()}else askConflict()}
   else if(changed){if(!await push(G.rev))askConflict()}
-  if(!$('sheet').classList.contains('open'))gStatus('Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}));
+  if(!$('sheet').classList.contains('open')){gOld=false;await upPhotos();await downPhotos();
+   gStatus('Sincronizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+(gOld?'. Para as fotos irem junto, atualize o código do script na planilha.':''))}
  }catch(e){gStatus(e.message==='senha'?'Senha incorreta.':'Não consegui falar com a planilha. Confira o endereço, a internet e a implantação. Na visualização do Claude não funciona. Detalhe: '+String(e.message).slice(0,160))}
  gBusy=false;if(gAgain){gAgain=false;later()}
 }
 async function resolve(mine){
  close();gStatus('Sincronizando…');
- try{const j=await gCall({action:'load'});if(mine){if(!await push(j.rev))return askConflict()}else useRemote(j.data,j.rev);gStatus('Sincronizado');toast('Pronto')}
+ try{const j=await gCall({action:'load'});if(mine){if(!await push(j.rev))return askConflict()}else useRemote(j.data,j.rev);await downPhotos();gStatus('Sincronizado');toast('Pronto')}
  catch(e){gStatus('Não deu certo. Tente sincronizar de novo.')}
 }
-const gPanel=()=>`<h2>Google Sheets</h2><div class="card">${G.url?`<p><b>Conectado</b></p><p class="muted" id="gstatus">${esc(gMsg)}</p><div class="actions"><button class="btn" data-act="gsync">Sincronizar agora</button><button class="btn sec" data-act="goff">Desconectar este aparelho</button></div>`:`<label>Endereço do app da Web (termina em /exec)</label><input id="g-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"><label>Senha</label><input id="g-key" type="password" autocomplete="off"><div class="actions"><button class="btn" data-act="gon">Conectar</button></div>`}<p class="muted" style="margin-top:8px">As fotos ficam só neste aparelho.</p></div>`;
+const gPanel=()=>`<h2>Google Sheets</h2><div class="card">${G.url?`<p><b>Conectado</b></p><p class="muted" id="gstatus">${esc(gMsg)}</p><div class="actions"><button class="btn" data-act="gsync">Sincronizar agora</button><button class="btn sec" data-act="goff">Desconectar este aparelho</button></div>`:`<label>Endereço do app da Web (termina em /exec)</label><input id="g-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"><label>Senha</label><input id="g-key" type="password" autocomplete="off"><div class="actions"><button class="btn" data-act="gon">Conectar</button></div>`}<p class="muted" style="margin-top:8px">As fotos também vão para a planilha e aparecem nos outros aparelhos conectados.</p></div>`;
 
 function render(){
  const titles={inicio:'',casa:'Casa',carro:'Veículo',hist:'Serviços',ver:'Menu'};
- document.querySelector('header').style.display=tab==='inicio'?'none':'';
+ document.querySelector('header').style.display=tab==='inicio'||tab==='carro'?'none':'';
  $('title').textContent=titles[tab];
  $('sub').textContent=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
  $('add').style.display=tab==='hist'||tab==='ver'?'none':'';
  $('nav').innerHTML=[['inicio','home','Início'],['carro','car','Veículo'],['casa','house','Casa'],['hist','wrench','Serviços'],['ver','list','Menu']].filter(t=>S.areas[t[0]]!==false).map(t=>`<button data-tab="${t[0]}" class="${tab===t[0]?'on':''}">${icon(t[1])}${t[2]}</button>`).join('');
  let h=memOnly?'<div class="card warn">Este navegador não está salvando os dados.</div>':'';
  if(tab==='inicio'){
-  const a=sorted(visible()),B=S.blocks;
-  h+=homeTop(a);
-  if(B.atrasados)h+='<h2>Atrasados</h2>'+list(a.filter(x=>x[1].k==='bad'),true,'Nenhum atraso registrado');
-  if(B.proximos){const p=a.filter(x=>x[1].k==='warn'||x[1].k==='ok'||x[1].k==='plan').slice(0,5);h+='<h2>Próximos</h2>'+list(p,true,'Registre suas últimas manutenções para ver os próximos vencimentos')}
-  const year=String(new Date().getFullYear()),hs=S.hist.filter(x=>S.areas[x.area]);
-  if(B.gastos){const y=hs.filter(x=>x.date.startsWith(year)),t={casa:0,carro:0};y.forEach(x=>t[x.area]+=Number(x.cost)||0);const max=Math.max(t.casa,t.carro,1);
-   h+=`<h2>Gastos em ${year}</h2><div class="card">${['casa','carro'].filter(k=>S.areas[k]).map(k=>`<div style="margin-bottom:8px"><div class="row"><span>${k==='casa'?'Casa':'Carro'}</span><b style="text-align:right">${money(t[k])}</b></div><div class="bar"><div style="width:${t[k]/max*100}%"></div></div></div>`).join('')}</div>`}
-  if(B.historico)h+='<h2>Últimos registros</h2>'+(hs.length?hs.slice(0,3).map(histRow).join(''):'<div class="card empty">Nada registrado ainda</div>');
+  h+=homeView();
  }else if(tab==='casa'||tab==='carro'){
   const f=filt[tab],all=visible(tab),cats=[...new Set(all.map(i=>i.cat))];
   if(f.cat&&!cats.includes(f.cat))f.cat='';
-  if(tab==='casa')h+=houseHero(house())+`<div class="chips">${S.houses.map(c=>`<button class="chip ${c.id===S.houseId?'on':''}" data-house="${esc(c.id)}">${esc(c.name)}</button>`).join('')}<button class="chip" data-act="newhouse">+ Outra casa</button></div><button class="muted" data-act="edithouse" style="display:block;margin:0 0 12px auto">✏️ Editar esta casa</button>`;
-  if(tab==='carro'&&carView==='plano'){h+=hero(car())+`<div class="chips">${S.cars.map(c=>`<button class="chip ${c.id===S.carId?'on':''}" data-car="${esc(c.id)}">${esc(c.name)}</button>`).join('')}<button class="chip" data-act="newcar">+ Outro carro</button></div>`+odoCard(car())+seg()+planView()}
-  else{if(tab==='carro')h+=hero(car())+`<div class="chips">${S.cars.map(c=>`<button class="chip ${c.id===S.carId?'on':''}" data-car="${esc(c.id)}">${esc(c.name)}</button>`).join('')}<button class="chip" data-act="newcar">+ Outro carro</button></div>`+odoCard(car())+`<button class="muted" data-act="editcar" style="display:block;margin:0 0 12px auto">✏️ Editar este carro</button>`+seg();
-  h+=`<div class="chips"><button class="chip ${!f.cat?'on':''}" data-cat="">Tudo</button>${cats.map(c=>`<button class="chip ${f.cat===c?'on':''}" data-cat="${esc(c)}">${CATS[tab][c]||'🔧'} ${esc(c)}</button>`).join('')}</div>`;
+  if(tab==='casa')h+=houseHero(house())+`<div class="chips">${S.houses.map(c=>`<button class="chip ${c.id===S.houseId?'on':''}" data-house="${esc(c.id)}">${esc(c.name)}</button>`).join('')}<button class="chip" data-act="newhouse">+ Outra casa</button></div><button class="muted" data-act="edithouse" style="display:block;margin:0 0 12px auto">✏️ Editar esta casa</button>`+equipView();
+  if(tab==='carro')h+=carView2();
+  if(tab==='carro'&&carView==='plano')h+=planView();else{
+  h+=`<div class="chips"><button class="chip ${!f.cat?'on':''}" data-cat="">Tudo</button>${cats.map(c=>`<button class="chip ${f.cat===c?'on':''}" data-cat="${esc(c)}">${tab==='carro'?icon(CIC[c]||'wrench'):(CATS[tab][c]||'🔧')+' '}${esc(c)}</button>`).join('')}</div>`;
   h+=`<div class="chips">${[['','Qualquer status'],['bad','Atrasados'],['warn','Em breve'],['ok','Em dia'],['plan','Previstos'],['none','Sem registro']].map(([k,l])=>`<button class="chip ${f.st===k?'on':''}" data-st="${k}">${l}</button>`).join('')}</div>`;
   h+=list(sorted(all).filter(([i,s])=>(!f.cat||i.cat===f.cat)&&(!f.st||s.k===f.st)),false,'Nenhum item neste filtro');
   h+=`<button class="btn sec" data-act="pick" style="width:100%">Escolher o que aparece em ${tab==='casa'?'Casa':'Carro'}</button>`}
@@ -307,8 +422,9 @@ function render(){
   h+=S.hist.length?S.hist.map((x,n)=>histRow(x).replace(/<\/div>$/,`<button class="muted" data-delh="${n}">Excluir registro</button></div>`)).join(''):'<div class="card empty">Os serviços que você registrar aparecem aqui</div>';
  }else{
   const sw=(attr,on,label)=>`<label class="sw"><span>${label}</span><input type="checkbox" ${attr} ${on?'checked':''}></label>`;
+  h+=`<h2>Aparência</h2><div class="seg tri">${[['auto','Automático'],['claro','Claro'],['escuro','Escuro']].map(([k,l])=>`<button data-tema-op="${k}" class="${tema===k?'on':''}">${l}</button>`).join('')}</div>`;
   h+='<h2>Áreas</h2><div class="card">'+sw('data-area="casa"',S.areas.casa,'🏠 Casa')+sw('data-area="carro"',S.areas.carro,'🚗 Carro')+'</div>';
-  h+='<h2>Tela inicial</h2><div class="card">'+Object.entries({carro:'Painel do veículo (km e foto)',resumo:'Cartão de situação',atrasados:'Atrasados',proximos:'Próximos vencimentos',gastos:'Gastos do ano',historico:'Últimos registros'}).map(([k,l])=>sw(`data-block="${k}"`,S.blocks[k],l)).join('')+'</div>';
+  h+='<h2>Tela inicial</h2><div class="card">'+Object.entries({resumo:'Contadores do resumo',carro:'Cartões de carros e casas',atrasados:'Para agora',verificar:'A verificar',proximos:'Em breve e programados',semreg:'Sem registro',equip:'Galeria de equipamentos (aba Casa)',gastos:'Gastos do ano',historico:'Últimos registros'}).map(([k,l])=>sw(`data-block="${k}"`,S.blocks[k]!==false,l)).join('')+'</div>';
   h+=`<h2>Categorias e itens</h2><div class="actions" style="margin:0 0 16px"><button class="btn sec" data-pick="casa">Escolher itens da Casa</button><button class="btn sec" data-pick="carro">Escolher itens do Carro</button></div>`;
   h+=`<h2>Minhas casas</h2><div class="actions" style="margin:0">${S.houses.map(c=>`<button class="btn sec" data-edithouse="${esc(c.id)}">✏️ ${esc(c.name)}</button>`).join('')}<button class="btn" data-act="newhouse">+ Adicionar casa</button></div>`;
   h+=`<h2>Meus carros</h2><div class="actions" style="margin:0">${S.cars.map(c=>`<button class="btn sec" data-editcar="${esc(c.id)}">✏️ ${esc(c.name)}</button>`).join('')}<button class="btn" data-act="newcar">+ Adicionar carro</button></div>`;
@@ -337,6 +453,7 @@ function detail(id){
  if(s.due){const d=s.due.replace(/-/g,''),n=iso(new Date(pd(s.due).getTime()+864e5)).replace(/-/g,'');
   cal=`<a class="btn sec" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Manutenção: '+i.name)}&dates=${d}/${n}">Adicionar ao Google Agenda</a>`}
  open(`<h1>${esc(i.name)}</h1><p><span class="tag ${s.k}">${s.label}</span> <span class="muted">${esc(s.text)}</span></p>
+ ${car?'':`${i.photo?`<img src="${esc(i.photo)}" alt="" style="width:100%;border-radius:14px;margin-top:12px">`:''}<div class="actions" style="margin-top:8px"><button class="btn sec" data-iphoto="${esc(id)}">📷 ${i.photo?'Trocar foto':'Adicionar foto'}</button></div>`}
  <div class="card" style="margin-top:12px">A cada <b>${every}</b><br>Última vez: <b>${fm(i,i.lastDate)}</b>${car&&i.lastKm!==''?' · '+num(i.lastKm)+' km':''}${i.notes?'<br><span class="muted">'+esc(i.notes)+'</span>':''}</div>
  <h2>Registrar serviço feito</h2><label>Data</label><input id="r-date" type="date" max="${today()}" value="${today()}">
  ${car?`<label>Km no dia</label><input id="r-km" type="number" min="0" inputmode="numeric" value="${esc(carOf(i).odo)}">`:''}
@@ -352,8 +469,9 @@ function form(id){
  <div class="row"><div><label>A cada (meses)</label><input id="f-months" type="number" min="0" value="${i.months}"></div><div id="f-kmbox"><label>A cada (km)</label><input id="f-km" type="number" min="0" value="${i.km}"></div></div>
  <label>Vencimento fixo (opcional, ex.: IPVA ou seguro)</label><input id="f-due" type="date" value="${esc(i.due)}">
  <label>Notas</label><textarea id="f-notes" rows="2">${esc(i.notes)}</textarea>
+ <label class="sw" id="f-eqbox"><span>Mostrar na galeria de equipamentos</span><input type="checkbox" id="f-equip" ${isEquip(i)?'checked':''}></label>
  <div class="actions"><button class="btn" data-savei="${esc(id||'')}">Salvar</button>${id?`<button class="btn del" data-deli="${esc(id)}">Excluir item</button>`:''}${closeBtn}</div>`);
- const fill=()=>{const a=$('f-area').value;$('f-cat').innerHTML=Object.keys(CATS[a]).map(c=>`<option ${c===i.cat?'selected':''}>${c}</option>`).join('');$('f-kmbox').style.display=a==='carro'?'':'none'};
+ const fill=()=>{const a=$('f-area').value;$('f-cat').innerHTML=Object.keys(CATS[a]).map(c=>`<option ${c===i.cat?'selected':''}>${c}</option>`).join('');$('f-kmbox').style.display=a==='carro'?'':'none';$('f-eqbox').style.display=a==='casa'?'':'none'};
  $('f-area').onchange=fill;fill();
 }
 
@@ -365,31 +483,33 @@ function carForm(id){
  ${c?'':'<p class="muted" style="margin-top:8px">O carro começa com a lista padrão de preventivas, sem registros.</p>'}
  <div class="actions"><button class="btn" data-savecar="${esc(id||'')}">Salvar</button>${c&&c.photo?`<button class="btn sec" data-rmphoto="${esc(id)}">Remover foto</button>`:''}${c&&S.cars.length>1?`<button class="btn del" data-delcar="${esc(id)}">Excluir carro</button>`:''}${closeBtn}</div>`);
 }
-const shrink=file=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
- im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.8))};
+const shrink=(file,max=1000)=>new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+ im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=im.width*k;cv.height=im.height*k;cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(u);ok(cv.toDataURL('image/jpeg',.8))};
  im.onerror=no;im.src=u});
 
 const HOUSE=`<svg viewBox="0 0 320 180" role="img" aria-label="Ilustração de uma casa"><ellipse cx="160" cy="158" rx="130" ry="7" fill="#0002"/><path d="M78 84h164v72H78z" fill="#f7f5ef"/><path d="M62 90l98-62 98 62z" fill="#41525c"/><path d="M146 108h30v48h-30z" fill="#0369a8"/><g fill="#8fc7e3" stroke="#41525c" stroke-width="3"><path d="M96 106h32v26H96zM192 106h32v26h-32z"/></g><g fill="#4f8f5b"><circle cx="58" cy="140" r="18"/><circle cx="264" cy="144" r="14"/></g></svg>`;
 const houseHero=c=>`<div class="hero">${c.photo?`<img src="${esc(c.photo)}" alt="Foto de ${esc(c.name)}">`:HOUSE}<div class="cap"><span>${esc(c.name)}</span><button data-act="housephoto">📷 ${c.photo?'Trocar foto':'Colocar foto'}</button></div></div>`;
 function housePhoto(){const f=document.createElement('input');f.type='file';f.accept='image/*';const c=house();
- f.onchange=async()=>{if(!f.files[0])return;try{const old=c.photo;c.photo=await shrink(f.files[0]);if(!save())c.photo=old;render()}catch(x){toast('Não consegui abrir essa imagem')}};f.click()}
+ f.onchange=async()=>{if(!f.files[0])return;try{setPhoto(c,await shrink(f.files[0]),'')}catch(x){toast('Não consegui abrir essa imagem')}};f.click()}
 function houseForm(id){
  const c=S.houses.find(x=>x.id===id);
  open(`<h1>${c?'Editar casa':'Nova casa'}</h1><label>Nome</label><input id="h-name" maxlength="40" placeholder="Ex.: Casa da praia" value="${esc(c?c.name:'')}">
  ${c?'':'<p class="muted" style="margin-top:8px">A casa começa com a lista padrão de preventivas, sem registros.</p>'}
  <div class="actions"><button class="btn" data-savehouse="${esc(id||'')}">Salvar</button>${c&&c.photo?`<button class="btn sec" data-rmhouse="${esc(id)}">Remover foto</button>`:''}${c&&S.houses.length>1?`<button class="btn del" data-delhouse="${esc(id)}">Excluir casa</button>`:''}${closeBtn}</div>`);
 }
-const searchTerm=c=>c.name.replace(/^vw\b/i,'Volkswagen').split(/\s+(?:19|20)\d\d/)[0].trim();
-function photoMenu(){open(`<h1>Foto do carro</h1><p class="muted">${esc(car().name)}</p><div class="actions"><button class="btn" data-act="websearch">🔎 Buscar na internet</button><button class="btn sec" data-act="gallery">📷 Escolher da galeria</button>${closeBtn}</div>`)}
+let ph;
+const EN=[[/lava e seca/i,'washer dryer'],[/lava.?lou/i,'dishwasher'],[/m[aá]quina de lavar/i,'washing machine'],[/air ?frie?r/i,'air fryer'],[/aquecedor/i,'gas water heater'],[/coifa/i,'range hood'],[/micro/i,'microwave oven'],[/forno/i,'kitchen oven'],[/geladeira/i,'refrigerator'],[/ar.?condicionado/i,'air conditioner']];
+const searchTerm=c=>c.area?(EN.find(x=>x[0].test(c.name))||[0,c.name])[1]:c.name.replace(/^vw\b/i,'Volkswagen').split(/\s+(?:19|20)\d\d/)[0].trim();
+function photoMenu(o){ph=o;open(`<h1>Foto</h1><p class="muted">${esc(o.name)}</p><div class="actions"><button class="btn" data-act="websearch">🔎 Buscar na internet</button><button class="btn sec" data-act="gallery">📷 Câmera ou galeria</button>${o.photo?'<button class="btn del" data-act="rmpic">Remover foto</button>':''}${closeBtn}</div>`)}
 let found=[];
 function webPhotos(){
- const c=car();
+ const c=ph;
  open(`<h1>Buscar foto</h1><label for="q">Modelo (em inglês a cor funciona melhor, ex.: black)</label><div class="row"><input id="q" value="${esc(searchTerm(c))}"><button class="btn" data-act="dosearch" style="flex:none">Buscar</button></div><div id="results"></div><div class="actions"><a class="btn sec" id="google" target="_blank" rel="noopener">Abrir no Google Imagens</a><p class="muted">Pelo Google: salve a imagem no celular e depois use a galeria.</p><button class="btn sec" data-act="gallery">📷 Escolher da galeria</button>${closeBtn}</div>`);
  searchPhotos();
 }
 async function searchPhotos(){
  const q=$('q').value.trim(),box=$('results');if(!q)return toast('Digite o modelo');
- $('google').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' '+(car().name.match(/\b(?:19|20)\d\d\b/)||[''])[0]+' lateral');
+ $('google').href='https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' '+(ph.name.match(/\b(?:19|20)\d\d\b/)||[''])[0]+(ph.area?'':' lateral'));
  box.innerHTML='<p class="empty">Buscando…</p>';
  try{
   const res=await fetch('https://commons.wikimedia.org/w/api.php?'+new URLSearchParams({action:'query',format:'json',origin:'*',generator:'search',gsrnamespace:6,gsrlimit:20,gsrsearch:q+' filetype:bitmap',prop:'imageinfo',iiprop:'url|extmetadata',iiurlwidth:960}));
@@ -401,9 +521,9 @@ async function searchPhotos(){
   box.innerHTML=found.length?`<div class="grid">${found.map((x,n)=>`<button data-use="${n}"><img loading="lazy" src="${esc(x.url)}" alt="${esc(x.title)}"><small>${esc(x.credit)}</small></button>`).join('')}</div>`:'<p class="empty">Nada encontrado. Tente só a marca e o modelo.</p>';
  }catch(x){box.innerHTML='<p class="card warn" style="margin-top:12px">A busca dentro do app não funcionou aqui. Verifique a internet ou use o Google Imagens abaixo. Na visualização dentro do Claude, sites externos são bloqueados.</p>'}
 }
-function gallery(){const f=document.createElement('input');f.type='file';f.accept='image/*';const c=car();
- f.onchange=async()=>{if(!f.files[0])return;try{setPhoto(c,await shrink(f.files[0]),'')}catch(x){toast('Não consegui abrir essa imagem')}};f.click()}
-function setPhoto(c,photo,credit){const old=[c.photo,c.credit];c.photo=photo;c.credit=credit;if(!save())[c.photo,c.credit]=old;close();render()}
+function gallery(){const f=document.createElement('input');f.type='file';f.accept='image/*';const c=ph;
+ f.onchange=async()=>{if(!f.files[0])return;try{setPhoto(c,await shrink(f.files[0],c.area?600:1000),'')}catch(x){toast('Não consegui abrir essa imagem')}};f.click()}
+function setPhoto(c,photo,credit){const old={...c};if(photo){c.photo=photo;c.credit=credit;delete c.gone;delete c.want}else unphoto(c);if(!save())Object.assign(c,old);close();render()}
 
 function received(id){
  open(`<h1>Recebi o carro</h1><label>Data da entrega</label><input id="d-date" type="date" max="${today()}" value="${today()}"><label>Km no painel</label><input id="d-km" type="number" min="0" inputmode="numeric" placeholder="Ex.: 12"><p class="muted" style="margin-top:8px">As datas das revisões serão recalculadas a partir da entrega.</p><div class="actions"><button class="btn" data-confirmrec="${esc(id)}">Salvar</button>${closeBtn}</div>`);
@@ -415,6 +535,10 @@ document.addEventListener('click',async e=>{
  if(e.target===$('sheet'))return close();
  const b=e.target.closest('button,[data-act=photo]');if(!b)return;const d=b.dataset;
  if(d.tab){tab=d.tab;render();scrollTo(0,0)}
+ else if(d.temaOp){tema=d.temaOp;try{localStorage.setItem(TKEY,tema)}catch(x){}applyTema();render()}
+ else if(d.fc){fcMode=d.fc;render()}
+ else if(d.act==='kmmonth'){car().kmMonth=Math.max(0,Math.round(Number($('kmm').value)||0))||'';save();render()}
+ else if(d.act==='additem')$('add').click();
  else if(d.view){carView=d.view;render()}
  else if(d.act==='gon'){const url=$('g-url').value.trim(),key=$('g-key').value;
   if(!/^https:\/\/script\.google\.com\/(a\/macros\/[^/]+|macros)\/s\/[\w-]+\/exec$/.test(url))return toast('Endereço inválido');
@@ -429,7 +553,7 @@ document.addEventListener('click',async e=>{
   S.items.filter(i=>i.carId===c.id).forEach(i=>{if(i.todo==='delivery')i.todo='now';const m=i.id.match(/^tera-r(\d)$/);if(m&&!i.lastDate){i.due=addM(date,12*m[1]);i.monthOnly=false}});
   save();close();render();toast('Parabéns pelo carro novo')}
  else if(d.gohouse){S.houseId=d.gohouse;save();tab='casa';filt.casa={cat:'',st:''};render();scrollTo(0,0)}
- else if(d.go){const[t,c]=d.go.split('|');carView='lista';tab=t;filt[t]={cat:c,st:''};render();scrollTo(0,0)}
+ else if(d.go){const[t,c]=d.go.split('|');carView='lista';tab=t;filt[t]={cat:c,st:''};render();if(t==='carro')$('itens').scrollIntoView();else scrollTo(0,0)}
  else if(d.act==='alerts'){const a=sorted(visible()).filter(x=>x[1].k==='bad'||x[1].k==='warn');open(`<h1>Avisos</h1><div style="margin-top:12px">${list(a,true,'Nenhum vencimento próximo entre os itens registrados')}</div><div class="actions">${closeBtn}</div>`)}
  else if(d.act==='switch')open(`<h1>Meus carros</h1><div class="actions">${S.cars.map(c=>`<button class="btn ${c.id===S.carId?'':'sec'}" data-pickcar="${esc(c.id)}">${esc(c.name)}</button>`).join('')}<button class="btn sec" data-act="newcar">+ Adicionar carro</button>${closeBtn}</div>`);
  else if(d.pickcar){S.carId=d.pickcar;save();close();render()}
@@ -438,7 +562,11 @@ document.addEventListener('click',async e=>{
  else if(d.act==='newcar')carForm('');
  else if(d.act==='editcar')carForm(S.carId);
  else if(d.editcar)carForm(d.editcar);
- else if(d.act==='photo')photoMenu();
+ else if(d.act==='photo')photoMenu(car());
+ else if(d.iphoto)photoMenu(S.items.find(x=>x.id===d.iphoto));
+ else if(d.act==='rmpic')setPhoto(ph,'','');
+ else if(d.slide){const e=$('slider');e.scrollBy({left:Number(d.slide)*(e.firstElementChild.offsetWidth+10),behavior:'smooth'})}
+ else if(d.gocar){S.carId=d.gocar;save();tab='carro';render();scrollTo(0,0)}
  else if(d.act==='housephoto')housePhoto();
  else if(d.house){S.houseId=d.house;save();render()}
  else if(d.act==='newhouse')houseForm('');
@@ -450,13 +578,13 @@ document.addEventListener('click',async e=>{
    fresh().items.filter(i=>i.area==='casa').forEach(i=>S.items.push({...i,id:c.id+i.id,houseId:c.id}))}
   else{S.hist.forEach(h=>{if(h.houseName===c.name)h.houseName=name});c.name=name}
   save();close();render()}
- else if(d.rmhouse){S.houses.find(x=>x.id===d.rmhouse).photo='';save();close();render()}
+ else if(d.rmhouse){unphoto(S.houses.find(x=>x.id===d.rmhouse));save();close();render()}
  else if(d.delhouse)confirmBox('Excluir esta casa e a lista de itens dela? O histórico de serviços continua.',()=>{S.houses=S.houses.filter(c=>c.id!==d.delhouse);S.items=S.items.filter(i=>i.houseId!==d.delhouse);S.houseId=S.houses[0].id});
  else if(d.act==='websearch')webPhotos();
  else if(d.act==='dosearch')searchPhotos();
  else if(d.act==='gallery')gallery();
- else if(d.use){const x=found[d.use],c=car();toast('Baixando foto…');
-  try{const res=await fetch(x.url);if(!res.ok)throw 0;setPhoto(c,await shrink(await res.blob()),x.credit)}catch(e){toast('Não consegui baixar essa foto')}}
+ else if(d.use){const x=found[d.use],c=ph;toast('Baixando foto…');
+  try{const res=await fetch(x.url);if(!res.ok)throw 0;setPhoto(c,await shrink(await res.blob(),c.area?600:1000),x.credit)}catch(e){toast('Não consegui baixar essa foto')}}
  else if('savecar'in d){const name=$('c-name').value.trim(),odo=$('c-odo').value,file=$('c-photo').files[0];
   if(!name)return toast('Dê um nome ao carro');if(Number(odo)<0)return toast('Km inválido');
   let photo=null;if(file){try{photo=await shrink(file)}catch(x){return toast('Não consegui abrir essa imagem')}}
@@ -464,8 +592,8 @@ document.addEventListener('click',async e=>{
   if(!c){if(!b.isConnected)return;c={id:'c'+Date.now(),name,odo,photo:''};S.cars.push(c);S.carId=c.id;tab='carro';S.areas.carro=true;
    fresh().items.filter(i=>i.area==='carro').forEach(i=>S.items.push({...i,id:c.id+i.id,carId:c.id}))}
   else S.hist.forEach(h=>{if(h.carName===c.name)h.carName=name});
-  Object.assign(c,{name,odo});if(photo){const old=[c.photo,c.credit];c.photo=photo;c.credit='';if(!save())[c.photo,c.credit]=old}save();close();render()}
- else if(d.rmphoto){S.cars.find(x=>x.id===d.rmphoto).photo='';save();close();render()}
+  Object.assign(c,{name,odo});if(photo){const old={...c};c.photo=photo;c.credit='';delete c.gone;delete c.want;if(!save())Object.assign(c,old)}save();close();render()}
+ else if(d.rmphoto){unphoto(S.cars.find(x=>x.id===d.rmphoto));save();close();render()}
  else if(d.delcar)confirmBox('Excluir este carro e a lista de itens dele? O histórico de serviços continua.',()=>{S.cars=S.cars.filter(c=>c.id!==d.delcar);S.items=S.items.filter(i=>i.carId!==d.delcar);S.carId=S.cars[0].id});
  else if(d.odo){const v=$('odo-'+d.odo).value;if(v===''||Number(v)<0)return toast('Informe a quilometragem');S.cars.find(c=>c.id===d.odo).odo=v;save();close();render();toast('Km atualizado')}
  else if('cat'in d){filt[tab].cat=d.cat;render()}
@@ -479,9 +607,9 @@ document.addEventListener('click',async e=>{
   if(Number(km)<0||Number(cost)<0)return toast('Valores não podem ser negativos');
   if(!i.lastDate||date>=i.lastDate){i.lastDate=date;i.lastKm=km;i.due=!i.plan&&i.due&&i.months?addM(i.due,i.months):'';i.todo='';i.nextKm=0;i.monthOnly=false}
   const c=carOf(i);if(km!==''&&Number(km)>Number(c.odo||0))c.odo=km;
-  S.hist.push({area:i.area,carName:i.area==='carro'?c.name:'',houseName:i.area==='casa'?houseOf(i).name:'',name:i.name,date,km,cost,note:$('r-note').value.trim()});S.hist.sort((a,b)=>b.date.localeCompare(a.date));save();close();render();toast('Serviço registrado')}
+  S.hist.push({area:i.area,carId:i.area==='carro'?c.id:'',carName:i.area==='carro'?c.name:'',houseName:i.area==='casa'?houseOf(i).name:'',name:i.name,date,km,cost,note:$('r-note').value.trim()});S.hist.sort((a,b)=>b.date.localeCompare(a.date));save();close();render();toast('Serviço registrado')}
  else if('savei'in d){const name=$('f-name').value.trim();if(!name)return toast('Dê um nome ao item');
-  const v={name,area:$('f-area').value,cat:$('f-cat').value,months:Math.max(0,parseInt($('f-months').value)||0),km:$('f-area').value==='carro'?Math.max(0,parseInt($('f-km').value)||0):0,due:$('f-due').value,notes:$('f-notes').value.trim()};
+  const v={name,area:$('f-area').value,cat:$('f-cat').value,months:Math.max(0,parseInt($('f-months').value)||0),km:$('f-area').value==='carro'?Math.max(0,parseInt($('f-km').value)||0):0,due:$('f-due').value,notes:$('f-notes').value.trim(),equip:$('f-equip').checked};
   const i=S.items.find(x=>x.id===d.savei);v.carId=v.area==='carro'?(i&&i.carId||S.carId):'';v.houseId=v.area==='casa'?(i&&i.houseId||S.houseId):'';if(i&&(v.km!==i.km||v.months!==i.months))i.nextKm=0;i?Object.assign(i,v):S.items.push({id:'u'+Date.now(),hidden:false,lastDate:'',lastKm:'',...v});save();close();render();toast('Item salvo')}
  else if(d.deli)confirmBox('Excluir este item? O histórico dele continua.',()=>S.items=S.items.filter(x=>x.id!==d.deli));
  else if('delh'in d)confirmBox('Excluir este registro do histórico? A data da última vez no item não muda.',()=>S.hist.splice(Number(d.delh),1));
@@ -496,7 +624,7 @@ document.addEventListener('click',async e=>{
   if(!Array.isArray(n.items)||!Array.isArray(n.hist)||!n.items.every(i=>CATS[i.area]&&typeof i.name==='string')||!n.hist.every(h=>typeof h.date==='string'))throw 0;
   const base=fresh();delete base.cars;delete base.carId;delete base.houses;delete base.houseId;S=migrate({...base,...n});save();close();render();toast('Backup restaurado')}catch(x){toast('Backup inválido')}}
 });
-document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q')searchPhotos();else if(e.target.matches('.stage'))photoMenu()});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='q')searchPhotos();else if(e.target.matches('.stage'))photoMenu(car())});
 document.addEventListener('change',e=>{
  const t=e.target,d=t.dataset;
  if(d.area){S.areas[d.area]=t.checked;save();render()}
